@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nioli Accesorios · Huánuco</title>
+<meta name="description" content="Accesorios delicados en Huánuco: ganchos, aretes de acero quirúrgico, vinchas y lazos. Por unidad y por mayor. Escríbenos por WhatsApp.">
+<meta name="theme-color" content="#5C257D">
+<meta property="og:title" content="Nioli Accesorios 💜">
+<meta property="og:description" content="Accesorios delicados en Huánuco. Por unidad y por mayor. Escríbenos por WhatsApp.">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{--purpura:#5C257D;--amatista:#8A4A9B;--oro:#D4AF37;--lila:#E2D3E8;--rubor:#F3C6C0;--crema:#FBF6F0;--tinta:#2E1640;--suave:#6b5a78}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Poppins,system-ui,sans-serif;color:var(--tinta);background:var(--crema);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .envoltura{max-width:480px;margin:0 auto;padding:0 20px}
+
+  /* Portada */
+  .portada{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:36px 20px 70px;overflow:hidden;
+    background:radial-gradient(120% 70% at 50% 0%,#f6e9f8 0%,var(--lila) 45%,#d6bfe0 100%)}
+  .portada::after{content:"";position:absolute;inset:0;background:url(img/patron.webp) center/360px repeat;opacity:.22;mix-blend-mode:multiply;pointer-events:none}
+  .logo{width:min(240px,62vw);mix-blend-mode:multiply;position:relative;z-index:2}
+  .escena{position:relative;width:min(300px,76vw);aspect-ratio:1;margin:22px auto 10px;z-index:2}
+  .aro{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(212,175,55,.7)}
+  .aro.dos{inset:-30px;border-color:rgba(212,175,55,.28);border-style:dashed}
+  .foto{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 30px 60px rgba(92,37,125,.28),0 0 0 6px #fff}
+  .brillo{position:absolute;width:10px;height:10px;background:var(--oro);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0}
+  .saludo{font-family:"Great Vibes",cursive;font-size:clamp(46px,13vw,62px);color:var(--amatista);line-height:1;position:relative;z-index:2}
+  h1{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(23px,6.4vw,30px);line-height:1.2;color:var(--purpura);margin:10px auto 10px;max-width:380px;position:relative;z-index:2}
+  h1 .linea{display:block;overflow:hidden}
+  h1 .linea span{display:inline-block}
+  .lema{font-size:15.5px;line-height:1.55;color:var(--suave);max-width:360px;margin:0 auto;position:relative;z-index:2}
+  .bajar{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--amatista);z-index:2}
+  .bajar i{display:block;width:1px;height:26px;margin:6px auto 0;background:linear-gradient(var(--amatista),transparent)}
+
+  /* Botones */
+  .acciones{position:relative;z-index:3;margin-top:-40px}
+  .boton{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 18px;border-radius:18px;font-family:Montserrat,sans-serif;font-weight:600;font-size:17px;text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+  .boton:active{transform:scale(.97)}
+  .principal{background:linear-gradient(135deg,var(--purpura),var(--amatista));color:#fff;box-shadow:0 14px 30px rgba(92,37,125,.35)}
+  .principal::before{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:destello 3.2s ease-in-out infinite}
+  @keyframes destello{0%,55%{left:-60%}85%,100%{left:130%}}
+  .secundario{background:#fff;color:var(--purpura);border:2px solid var(--oro);margin-top:12px}
+  .boton svg{width:23px;height:23px;flex:none}
+
+  /* Categorías */
+  .seccion{padding:46px 0 0}
+  .titulo{font-family:Montserrat,sans-serif;font-weight:700;font-size:21px;color:var(--purpura);text-align:center}
+  .titulo small{display:block;font-family:"Great Vibes",cursive;font-weight:400;font-size:30px;color:var(--amatista);margin-bottom:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:16px}
+  .chip{background:#fff;border:1px solid #eadcf0;border-radius:999px;padding:9px 15px;font-size:14px;color:var(--purpura);box-shadow:0 4px 12px rgba(92,37,125,.06)}
+
+  /* Carrusel de stickers */
+  .cinta{margin-top:26px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .pista{display:flex;gap:14px;width:max-content}
+  .pista img{width:128px;height:128px;flex:none}
+
+  /* Club */
+  .club{margin-top:46px;border-radius:26px;padding:24px 20px 22px;background:linear-gradient(140deg,var(--purpura) 0%,var(--amatista) 70%,#a86bb6 100%);color:#fff;position:relative;overflow:hidden;transform-style:preserve-3d;box-shadow:0 22px 44px rgba(92,37,125,.3)}
+  .club::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(212,175,55,.55);border-radius:18px;pointer-events:none}
+  .club h2{font-family:"Great Vibes",cursive;font-weight:400;font-size:44px;line-height:1}
+  .club p{font-size:14.5px;line-height:1.55;opacity:.95;max-width:64%;margin-top:6px}
+  .sellos{display:flex;gap:6px;margin-top:14px}
+  .sellos span{width:22px;height:22px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.7)}
+  .sellos span.lleno{background:var(--oro);border:none}
+  .club a{display:inline-block;margin-top:16px;background:var(--oro);color:var(--tinta);font-family:Montserrat,sans-serif;font-weight:600;font-size:15px;padding:12px 18px;border-radius:14px;text-decoration:none}
+  .club img{position:absolute;right:-14px;bottom:-14px;width:150px}
+
+  /* Datos */
+  .datos{display:grid;gap:12px;margin-top:18px}
+  .dato{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px;border:1px solid #f0e6f3;box-shadow:0 6px 18px rgba(92,37,125,.05)}
+  .icono{flex:none;width:42px;height:42px;border-radius:12px;background:var(--lila);display:grid;place-items:center;font-size:20px}
+  .dato b{font-family:Montserrat,sans-serif;font-weight:600;color:var(--purpura);display:block;font-size:15.5px;margin-bottom:2px}
+  .dato span{font-size:14px;color:var(--suave);line-height:1.5}
+  .dato a{color:var(--amatista);font-weight:500}
+
+  .cierre{text-align:center;padding:50px 0 34px}
+  .cierre img{width:150px;margin:0 auto 6px}
+  .cierre p{font-family:"Great Vibes",cursive;font-size:34px;color:var(--amatista)}
+  footer{text-align:center;font-size:12px;color:#9a8ca5;padding:0 0 calc(96px + env(safe-area-inset-bottom))}
+
+  /* Botón flotante */
+  .flotante{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(440px,calc(100% - 32px));z-index:20;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .flotante.visible{transform:translate(-50%,0)}
+
+  .revela{opacity:0;transform:translateY(26px)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <img class="logo" src="img/logotipo.webp" alt="Nioli Accesorios" width="240" height="96">
+  <div class="escena" id="escena">
+    <span class="aro dos"></span><span class="aro"></span>
+    <img class="foto" src="img/conejito.webp" alt="Nioli, la conejita de la tienda" width="300" height="300">
+  </div>
+  <p class="saludo">¡Hola, linda!</p>
+  <h1><span class="linea"><span>Accesorios delicados</span></span><span class="linea"><span>para brillar cada día</span></span></h1>
+  <p class="lema">Ganchos, aretes de acero quirúrgico, vinchas, lazos y pinzas con perlas. En Huánuco y a todo el Perú.</p>
+  <div class="bajar">Descubre<i></i></div>
+</header>
+
+<main class="envoltura">
+  <div class="acciones">
+    <a class="boton principal" id="whatsapp" href="https://wa.me/51944051180?text=%C2%A1Hola%20Nioli!%20%F0%9F%92%9C%20Vengo%20del%20QR%20de%20la%20tienda%20y%20quiero%20ver%20los%20modelitos." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+      Háblanos por WhatsApp
+    </a>
+    <a class="boton secundario" href="https://wa.me/51944051180?text=Hola%20Nioli%2C%20quiero%20comprar%20por%20mayor%20(desde%2012%20piezas)%20%E2%9C%A8" target="_blank" rel="noopener">Comprar por mayor · desde 12 piezas</a>
+  </div>
+
+  <section class="seccion">
+    <h2 class="titulo revela"><small>lo que más aman</small>Nuestros modelitos</h2>
+    <div class="chips revela"><span class="chip">🎀 Lazos</span><span class="chip">✨ Aretes de acero</span><span class="chip">🌸 Ganchos</span><span class="chip">👑 Vinchas</span><span class="chip">🤍 Pinzas con perlas</span><span class="chip">💛 Clásicos</span></div>
+    <div class="cinta revela"><div class="pista" id="pista">
+      <img src="img/01_hola_linda.webp" alt="" width="128" height="128"><img src="img/02_nuevo_stock.webp" alt="" width="128" height="128"><img src="img/03_pedido_confirmado.webp" alt="" width="128" height="128"><img src="img/04_gracias.webp" alt="" width="128" height="128"><img src="img/05_provincias.webp" alt="" width="128" height="128"><img src="img/06_separa.webp" alt="" width="128" height="128"><img src="img/07_por_mayor.webp" alt="" width="128" height="128"><img src="img/08_buenas_noches.webp" alt="" width="128" height="128">
+    </div></div>
+  </section>
+
+  <section class="club revela" id="club">
+    <h2>Club Nioli</h2>
+    <p>Únete gratis: novedades primero y descuentos solo para socias. Cada compra suma un sellito.</p>
+    <div class="sellos" aria-hidden="true"><span class="lleno"></span><span class="lleno"></span><span class="lleno"></span><span></span><span></span><span></span><span></span></div>
+    <a href="https://wa.me/51944051180?text=Quiero%20unirme%20al%20Club%20Nioli%20%F0%9F%92%9C" target="_blank" rel="noopener">Quiero unirme 👑</a>
+    <img src="img/07_por_mayor.webp" alt="" width="150" height="150">
+  </section>
+
+  <section class="seccion">
+    <h2 class="titulo revela"><small>te esperamos</small>Cómo comprar</h2>
+    <div class="datos">
+      <div class="dato revela"><span class="icono">📍</span><div><b>Visítanos</b><span>Jr. Huallayco 635, Huánuco · <a href="https://www.google.com/maps/search/?api=1&query=Jr.+Huallayco+635,+Hu%C3%A1nuco,+Per%C3%BA" target="_blank" rel="noopener">Ver en el mapa</a></span></div></div>
+      <div class="dato revela"><span class="icono">🕗</span><div><b>Horario</b><span>Todos los días de 8:00 a 20:00. En campañas y feriados, de 7:00 a 21:00.</span></div></div>
+      <div class="dato revela"><span class="icono">💜</span><div><b>Pagos con Yape</b><span>Separa tu pedido con un adelanto y te lo guardamos de 3 a 4 días.</span></div></div>
+      <div class="dato revela"><span class="icono">📦</span><div><b>Envíos a provincias</b><span>Por agencia de autos. El costo depende de tu ciudad y se paga en la agencia.</span></div></div>
+      <div class="dato revela"><span class="icono">🛍️</span><div><b>Por mayor</b><span>Desde 12 piezas, combinando modelos. Pide tu lista por WhatsApp.</span></div></div>
+    </div>
+  </section>
+
+  <div class="cierre revela"><img src="img/08_buenas_noches.webp" alt="" width="150" height="150"><p>Hecho con amor en Huánuco</p></div>
+</main>
+<footer>Nioli Accesorios · Jr. Huallayco 635, Huánuco, Perú</footer>
+
+<a class="boton principal flotante" id="flotante" href="https://wa.me/51944051180?text=%C2%A1Hola%20Nioli!%20%F0%9F%92%9C%20Vengo%20del%20QR%20de%20la%20tienda." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+  Escríbenos ahora
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var calma = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var flot = document.getElementById('flotante'), boton = document.getElementById('whatsapp');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){ flot.classList.toggle('visible', !e[0].isIntersecting && e[0].boundingClientRect.top < 0); }).observe(boton);
+  if (calma || !window.gsap) { document.querySelectorAll('.revela').forEach(function(x){x.style.opacity=1;x.style.transform='none'}); return; }
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Entrada de la portada
+  var t = gsap.timeline({defaults:{ease:'power3.out'}});
+  t.from('.logo',{y:-20,opacity:0,duration:.8})
+   .from('.escena',{scale:.7,opacity:0,duration:1.1,ease:'back.out(1.6)'},'-=.4')
+   .from('.aro',{scale:.8,opacity:0,stagger:.12,duration:.8},'-=.8')
+   .from('.saludo',{y:20,opacity:0,duration:.7},'-=.5')
+   .from('h1 .linea span',{yPercent:110,duration:.8,stagger:.12},'-=.4')
+   .from('.lema',{y:14,opacity:0,duration:.6},'-=.4')
+   .from('.acciones .boton',{y:24,opacity:0,stagger:.1,duration:.6},'-=.3')
+   .from('.bajar',{opacity:0,duration:.6},'-=.2');
+
+  // La conejita flota y los aros giran
+  gsap.to('.foto',{y:-10,duration:2.4,ease:'sine.inOut',yoyo:true,repeat:-1});
+  gsap.to('.aro.dos',{rotation:360,duration:40,ease:'none',repeat:-1});
+
+  // Brillos dorados alrededor
+  var escena = document.getElementById('escena');
+  for (var i=0;i<9;i++){ var b=document.createElement('span'); b.className='brillo'; escena.appendChild(b);
+    (function(b){ function vuelo(){ var a=Math.random()*Math.PI*2, r=52+Math.random()*12;
+      gsap.set(b,{left:(50+Math.cos(a)*r)+'%',top:(50+Math.sin(a)*r)+'%',scale:.4+Math.random()*.9,opacity:0});
+      gsap.to(b,{opacity:1,rotation:90,duration:.6,yoyo:true,repeat:1,delay:Math.random()*2.4,ease:'sine.inOut',onComplete:vuelo}); } vuelo(); })(b); }
+
+  // Paralaje suave de la portada
+  gsap.to('.escena',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.portada',start:'top top',end:'bottom top',scrub:true}});
+
+  // Secciones que aparecen al bajar
+  gsap.utils.toArray('.revela').forEach(function(el){
+    gsap.to(el,{opacity:1,y:0,duration:.8,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});
+  });
+
+  // Cinta de stickers sin fin
+  var pista=document.getElementById('pista'); pista.innerHTML+=pista.innerHTML;
+  gsap.to(pista,{xPercent:-50,duration:26,ease:'none',repeat:-1});
+
+  // Los sellitos del Club se llenan
+  gsap.from('.sellos span.lleno',{scale:0,stagger:.2,duration:.5,ease:'back.out(3)',scrollTrigger:{trigger:'#club',start:'top 80%'}});
+
+  // La tarjeta del Club se inclina con el dedo o el mouse
+  var club=document.getElementById('club');
+  function inclina(x,y){ var r=club.getBoundingClientRect(); gsap.to(club,{rotationY:((x-r.left)/r.width-.5)*10,rotationX:-((y-r.top)/r.height-.5)*10,transformPerspective:700,duration:.5}); }
+  club.addEventListener('pointermove',function(e){inclina(e.clientX,e.clientY)});
+  club.addEventListener('pointerleave',function(){gsap.to(club,{rotationX:0,rotationY:0,duration:.6})});
+})();
+</script>
+</body>
+</html>
