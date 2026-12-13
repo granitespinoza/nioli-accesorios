@@ -90,6 +90,32 @@
   .flotante{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,140%);width:min(440px,calc(100% - 32px));z-index:20;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
   .flotante.visible{transform:translate(-50%,0)}
 
+
+  /* Club Nioli: tarjeta digital (se guarda solo en este celular) */
+  .club2{margin-top:46px;text-align:center}
+  .club2 .tarjeta{width:100%;height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(92,37,125,.32);transform-style:preserve-3d}
+  .mia{margin-top:16px;background:#fff;border-radius:22px;padding:20px 18px;border:1px solid #efe3f3;box-shadow:0 10px 26px rgba(92,37,125,.08);text-align:left}
+  .mia h3{font-family:Montserrat,sans-serif;font-size:18px;color:var(--purpura)}
+  .mia .estado{font-size:14px;color:var(--suave);margin-top:4px;line-height:1.5}
+  .rejilla{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 6px}
+  .s{aspect-ratio:1;border-radius:50%;border:2px dashed #cdb4d8;display:grid;place-items:center;font-family:Montserrat,sans-serif;font-weight:600;color:#cdb4d8;font-size:15px;background:#fcf8fd;position:relative}
+  .s.on{border:none;background:radial-gradient(circle at 35% 30%,#f3dc7a,var(--oro) 60%,#b8912a);color:#fff;box-shadow:0 4px 10px rgba(212,175,55,.45)}
+  .s.on::after{content:"🐰";font-size:18px}
+  .s.on span{display:none}
+  .s.p10{border-color:var(--oro);color:var(--oro)}
+  .fila{display:flex;gap:10px;margin-top:14px}
+  .fila .boton{font-size:15px;padding:13px 12px}
+  .nota{font-size:11.5px;color:#9a8ca5;margin-top:12px;line-height:1.45}
+  .velo{position:fixed;inset:0;background:rgba(46,22,64,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}
+  .velo.abierto{display:flex}
+  .caja{background:var(--crema);border-radius:24px;padding:26px 22px;width:min(400px,100%);text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.25)}
+  .caja img{width:120px;margin:-70px auto 4px}
+  .caja h3{font-family:Montserrat,sans-serif;color:var(--purpura);font-size:20px}
+  .caja p{font-size:14.5px;color:var(--suave);margin:6px 0 14px;line-height:1.5}
+  .caja input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--lila);font:16px Poppins,sans-serif;color:var(--tinta);outline:none}
+  .caja input:focus{border-color:var(--amatista)}
+  .caja .boton{margin-top:12px}
+  .confeti{position:fixed;top:-20px;width:9px;height:14px;z-index:50;pointer-events:none}
   .revela{opacity:0;transform:translateY(26px)}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
 </style>
@@ -125,12 +151,16 @@
     </div></div>
   </section>
 
-  <section class="club revela" id="club">
-    <h2>Club Nioli</h2>
-    <p>Únete gratis: novedades primero y descuentos solo para socias. Cada compra suma un sellito.</p>
-    <div class="sellos" aria-hidden="true"><span class="lleno"></span><span class="lleno"></span><span class="lleno"></span><span></span><span></span><span></span><span></span></div>
-    <a href="https://wa.me/51944051180?text=Quiero%20unirme%20al%20Club%20Nioli%20%F0%9F%92%9C" target="_blank" rel="noopener">Quiero unirme 👑</a>
-    <img src="img/07_por_mayor.webp" alt="" width="150" height="150">
+  <section class="club2 revela" id="club">
+    <h2 class="titulo"><small>tu tarjeta</small>Club Nioli</h2>
+    <img class="tarjeta" id="tarjeta" src="img/club_tarjeta.webp" alt="Tarjeta Club Nioli" width="900" height="563" style="margin-top:16px">
+    <div class="mia" id="mia">
+      <h3 id="miNombre">Tu tarjeta de sellitos</h3>
+      <p class="estado" id="miEstado">Escanea el QR de la tienda cada vez que compres: sumas 1 sellito por día. Al décimo, ¡premio! 🎁</p>
+      <div class="rejilla" id="rejilla"></div>
+      <div class="fila" id="acciones"></div>
+      <p class="nota">Tu tarjeta se guarda solo en este celular y navegador. No la borres ni uses modo incógnito. No enviamos tus datos a ningún lado.</p>
+    </div>
   </section>
 
   <section class="seccion">
@@ -147,6 +177,14 @@
   <div class="cierre revela"><img src="img/08_buenas_noches.webp" alt="" width="150" height="150"><p>Hecho con amor en Huánuco</p></div>
 </main>
 <footer>Nioli Accesorios · Jr. Huallayco 635, Huánuco, Perú</footer>
+
+<div class="velo" id="velo"><div class="caja">
+  <img src="img/01_hola_linda.webp" alt="" width="120" height="120">
+  <h3 id="vTitulo">¡Bienvenida al Club Nioli!</h3>
+  <p id="vTexto">Escribe tu nombre para crear tu tarjeta de sellitos en este celular.</p>
+  <div id="vForm"><input id="vNombre" maxlength="40" placeholder="Tu nombre" autocomplete="given-name"><button class="boton principal" id="vGuardar" type="button" style="border:0;cursor:pointer">Crear mi tarjeta 💜</button></div>
+  <button class="boton secundario" id="vCerrar" type="button" style="cursor:pointer;display:none">¡Listo!</button>
+</div></div>
 
 <a class="boton principal flotante" id="flotante" href="https://wa.me/51944051180?text=%C2%A1Hola%20Nioli!%20%F0%9F%92%9C%20Vengo%20del%20QR%20de%20la%20tienda." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
@@ -198,13 +236,62 @@
   gsap.to(pista,{xPercent:-50,duration:26,ease:'none',repeat:-1});
 
   // Los sellitos del Club se llenan
-  gsap.from('.sellos span.lleno',{scale:0,stagger:.2,duration:.5,ease:'back.out(3)',scrollTrigger:{trigger:'#club',start:'top 80%'}});
+  gsap.from('#rejilla .s',{scale:.6,opacity:0,stagger:.05,duration:.45,ease:'back.out(2)',scrollTrigger:{trigger:'#club',start:'top 75%'}});
 
   // La tarjeta del Club se inclina con el dedo o el mouse
-  var club=document.getElementById('club');
+  var club=document.getElementById('tarjeta');
   function inclina(x,y){ var r=club.getBoundingClientRect(); gsap.to(club,{rotationY:((x-r.left)/r.width-.5)*10,rotationX:-((y-r.top)/r.height-.5)*10,transformPerspective:700,duration:.5}); }
   club.addEventListener('pointermove',function(e){inclina(e.clientX,e.clientY)});
   club.addEventListener('pointerleave',function(){gsap.to(club,{rotationX:0,rotationY:0,duration:.6})});
+})();
+</script>
+
+<script>
+(function(){
+  var K='nioli_club_v1', TEL='51944051180';
+  function hoy(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function lee(){try{return JSON.parse(localStorage.getItem(K))||null}catch(e){return null}}
+  function guarda(c){try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
+  var $=function(i){return document.getElementById(i)};
+  var velo=$('velo');
+  function abre(t,x,form){$('vTitulo').textContent=t;$('vTexto').textContent=x;$('vForm').style.display=form?'block':'none';$('vCerrar').style.display=form?'none':'flex';velo.classList.add('abierto');if(form)setTimeout(function(){$('vNombre').focus()},200);}
+  function cierra(){velo.classList.remove('abierto')}
+  $('vCerrar').onclick=cierra; velo.onclick=function(e){if(e.target===velo)cierra()};
+  function confeti(){var c=['#D4AF37','#8A4A9B','#F3C6C0','#5C257D','#E2D3E8'];for(var i=0;i<40;i++){var p=document.createElement('i');p.className='confeti';p.style.left=Math.random()*100+'vw';p.style.background=c[i%5];document.body.appendChild(p);
+    if(window.gsap){gsap.to(p,{y:innerHeight+40,x:(Math.random()-.5)*160,rotation:Math.random()*720,duration:1.6+Math.random()*1.4,ease:'power1.in',delay:Math.random()*.4,onComplete:function(){this.targets()[0].remove()}})}else{p.remove()}}}
+  function pinta(){
+    var c=lee(), r=$('rejilla'), n=c?c.sellos.length:0; r.innerHTML='';
+    for(var i=1;i<=10;i++){var s=document.createElement('div');s.className='s'+(i<=n?' on':'')+(i===10?' p10':'');s.innerHTML='<span>'+(i===10?'🎁':i)+'</span>';r.appendChild(s);}
+    var ac=$('acciones'); ac.innerHTML='';
+    if(!c){ $('miNombre').textContent='Tu tarjeta de sellitos';
+      var b=document.createElement('button');b.className='boton principal';b.style.border='0';b.textContent='Crear mi tarjeta';b.onclick=function(){abre('¡Bienvenida al Club Nioli!','Escribe tu nombre para crear tu tarjeta de sellitos en este celular.',true)};ac.appendChild(b);return;}
+    $('miNombre').textContent='Hola, '+c.nombre+' 💜';
+    var falta=10-n;
+    $('miEstado').textContent = n>=10 ? '¡Completaste tu tarjeta! Muestra esta pantalla a Nioli para recibir tu premio 🎁' :
+      (c.sellos[c.sellos.length-1]===hoy() ? 'Hoy ya sumaste tu sellito. Te faltan '+falta+' para tu premio.' : 'Te faltan '+falta+' sellitos para tu premio. Escanea el QR de la tienda cuando compres.');
+    var w=document.createElement('a');w.className='boton secundario';w.style.marginTop='0';w.target='_blank';w.rel='noopener';
+    w.href='https://wa.me/'+TEL+'?text='+encodeURIComponent('Hola Nioli 💜 Soy '+c.nombre+' del Club Nioli. Llevo '+n+' de 10 sellitos.');w.textContent='Avisar a Nioli';ac.appendChild(w);
+    if(n>=10){var k=document.createElement('button');k.className='boton principal';k.style.border='0';k.textContent='Ya recibí mi premio';
+      k.onclick=function(){if(confirm('¿Nioli ya te entregó tu premio? Tu tarjeta empezará de nuevo.')){c.premios=(c.premios||0)+1;c.sellos=[];guarda(c);pinta();}};ac.appendChild(k);}
+  }
+  function sella(){
+    var c=lee(); if(!c) return false; var d=hoy();
+    if(c.sellos[c.sellos.length-1]===d){ abre('Hoy ya tienes tu sellito','Solo se suma 1 sellito por día en cada celular. ¡Vuelve pronto, '+c.nombre+'! 💜',false); return true; }
+    if(c.sellos.length>=10){ abre('¡Tarjeta completa!','Muestra tu tarjeta a Nioli para recibir tu premio 🎁',false); return true; }
+    c.sellos.push(d); guarda(c); pinta(); confeti();
+    var n=c.sellos.length;
+    abre(n>=10?'¡Premio desbloqueado! 🎁':'¡Sellito '+n+' de 10!', n>=10?'Muestra esta pantalla a Nioli para recibir tu premio.':'Gracias por tu compra, '+c.nombre+'. Te faltan '+(10-n)+' para tu premio 💜',false);
+    return true;
+  }
+  var visita=/[?&]visita=1/.test(location.search), pendiente=visita;
+  $('vGuardar').onclick=function(){
+    var v=$('vNombre').value.trim(); if(!v){$('vNombre').focus();return;}
+    guarda({nombre:v.slice(0,40),sellos:[],premios:0,desde:hoy()}); cierra(); pinta();
+    if(pendiente){pendiente=false;setTimeout(sella,250);} else abre('¡Listo, '+v+'!','Tu tarjeta ya está en este celular. Escanea el QR de la tienda cada vez que compres.',false);
+  };
+  $('vNombre').addEventListener('keydown',function(e){if(e.key==='Enter')$('vGuardar').click()});
+  pinta();
+  if(visita){ history.replaceState(null,'',location.pathname); setTimeout(function(){ if(!sella()) abre('¡Bienvenida al Club Nioli!','Escribe tu nombre y te damos tu primer sellito de hoy 🐰',true); },1400); }
 })();
 </script>
 </body>
